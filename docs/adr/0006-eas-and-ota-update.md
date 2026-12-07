@@ -1,6 +1,6 @@
 # ADR-0006: EAS の運用と eas update（OTA）の方針
 
-- 関連: non-functional.md, adr/0025, adr/0028, Issue #130
+- 関連: non-functional.md, adr/0025, adr/0028, adr/0029, Issue #130
 
 ## コンテキスト
 
@@ -29,7 +29,7 @@ EAS、特に **`eas update`** を積極活用したい。AI駆動開発で反復
 
 手元のビルドは EAS にビルドとして記録されないため、`eas fingerprint:compare --build-id` で配信先のストア版と比べることができない。代わりにハッシュを人が控えて比べる。
 
-1. ストア版をビルドしたコミット（= そのバージョンのタグ。`adr/0025`）で、ハッシュを生成して控える。
+1. ストア版をビルドしたコミット（= そのバージョンのタグ。`adr/0025`）で、ハッシュを生成して控える。控える場所は `docs/release/history.md`（`adr/0029`）。
 
    ```bash
    npx eas-cli fingerprint:generate --platform ios --environment production

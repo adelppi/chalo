@@ -61,7 +61,7 @@ describe("resolveDisplayName", () => {
     expect(
       resolveDisplayName({
         nameHint: null,
-        email: "ghwjh7mpmd@privaterelay.appleid.com",
+        email: "x7k2m9qpzt@privaterelay.appleid.com",
       }),
     ).toBe("ユーザー");
     expect(

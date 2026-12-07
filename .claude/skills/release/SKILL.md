@@ -7,7 +7,7 @@ argument-hint: <major|minor|patch>(省略可)
 上げ幅: $ARGUMENTS
 
 ストアに出すバージョン(user-facing version)を上げる一連の作業を進める。
-仕組みと規約の正は `docs/adr/0025`。
+仕組みと規約の正は `docs/adr/0025`。配信の履歴と提出の手順は `docs/release/`(`docs/adr/0029`)。
 
 GitHub の操作は GitHub MCP ツール(リポジトリ: `adelppi/chalo`)で行う。gh CLI が
 インストールされていれば同等の gh コマンドでもよい。
@@ -59,7 +59,28 @@ GitHub の操作は GitHub MCP ツール(リポジトリ: `adelppi/chalo`)で行
 5. App Store の申告を変える必要があれば、提出前に App Store Connect で更新するよう
    ユーザーに伝える。
 
-### 5. リグレッション確認
+### 5. 配信の履歴に追記する
+
+`docs/release/history.md` の先頭(「書き方」の下)に、この版の項を足す。書き方はファイルの冒頭に従う。
+
+1. **新機能**: 手順 1 で読んだ変更のうち、利用者に届くものから「このバージョンの最新情報」の
+   文を起こし、ユーザーに確認する。App Store Connect にそのまま貼る文なので、利用者向けの
+   言葉で短く書く(過去の版の文体に揃える)。
+2. **変更(PR)**: 手順 1 の変更を「利用者に届くもの」と「配信物に影響しない開発まわり」に分けて、
+   PR の題と番号を並べる。このバンプ PR 自身は、PR を作った後に番号を足す。
+3. **法的文書**: 手順 4 の判断を書く。申告を変えるなら `docs/release/store-listing.md` の
+   申告の写しも同じ PR で直す。
+4. **fingerprint**: OTA の照合に使うハッシュを生成して書く(`docs/adr/0006`)。fingerprint は
+   ファイルの内容から決まるので、このブランチで生成した値がタグを付けるマージコミットと一致する。
+
+   ```bash
+   cd app
+   npx eas-cli fingerprint:generate --platform ios --environment production
+   ```
+
+5. 掲載情報(説明文・キーワードなど)を変える版なら、`docs/release/store-listing.md` も直す。
+
+### 6. リグレッション確認
 
 バンプ PR はコードを変えないので、いまの main がそのままストアに出るものになる。
 PR を作る前に、それを E2E で確認する(基準の正は `docs/adr/0014`)。
@@ -70,21 +91,23 @@ PR を作る前に、それを E2E で確認する(基準の正は `docs/adr/001
   関係するフローが無ければ、そう書く。
 - 失敗があれば PR を作らずに止まり、ユーザーに確認する。
 
-### 6. PR 作成
+### 7. PR 作成
 
 1. コミットメッセージは `feat: アプリのバージョンを X.Y.Z に上げる`。本文にこの版で
-   配信する変更を書く。
+   配信する変更を書く。コミットには version の行と `docs/release/` の追記を含める。
 2. `.github/pull_request_template.md` の構成に従って PR 本文を書き、GitHub MCP の
    `create_pull_request` で作成する。タイトルはコミットメッセージと同じ形式にする
    (squash merge でそのまま main のコミットメッセージになる)。
 3. 本文に `Closes #<Issue番号>` と、手順 4 の「法的文書:」の行と見直しの出力を入れる。
 
-### 7. マージ後のタグ付け
+### 8. マージ後のタグ付け
 
 1. ユーザーが PR をマージしたことを確認する。
 2. `app/` で `npm run release:tag -- --dry-run` を実行し、対象コミットを見せて確認する。
 3. `npm run release:tag` で `vX.Y.Z` の annotated タグを作成して push する。
 4. タグ一覧(https://github.com/adelppi/chalo/tags)を報告する。
+5. 続きのビルド・提出・App Store Connect での審査提出は人が行う。`docs/release/README.md` の
+   「2-2」「2-3」を案内する。
 
 ## してはいけないこと
 
