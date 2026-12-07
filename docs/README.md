@@ -16,6 +16,7 @@
 | 非機能・品質・公開要件 | `non-functional.md` |
 | なぜその技術にしたか | `adr/` |
 | 外部サービスの設定手順（Google/Apple サインイン等） | `setup/` |
+| 開発の起動・ストア版の提出・OTA の手順、App Store の掲載情報、配信の履歴 | `release/` |
 | まだ決まっていないこと（決定バックログ） | `open-questions.md` |
 
 ファイルの一覧は `ls docs/` / `ls docs/adr/` で見る（ここには再掲しない）。
@@ -58,6 +59,9 @@
 | マスコットの扱い（静的アセット・アニメーションを持たない） | `adr/0010` |
 | ライブラリの実物・バージョン | `app/package.json`（選定理由は `adr/`） |
 | アプリのバージョンの正・上げ方・タグの付け方 | `adr/0025` |
+| App Store の掲載情報・プライバシー申告の写し | `release/store-listing.md`（App Store Connect へはここから写す。`adr/0029`） |
+| 版ごとに配信したもの（新機能の文・PR・法的文書・fingerprint） | `release/history.md` |
+| 開発の起動・ストア版の提出・OTA の手順 | `release/README.md` |
 
 `glossary.md` は言葉そのもののこと（**定義・UI 表示・文体**）のみを置き、ルール（条件・タイミング）は上の正へリンクする。
 

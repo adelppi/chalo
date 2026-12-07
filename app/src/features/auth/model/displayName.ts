@@ -3,7 +3,7 @@
 const FALLBACK_DISPLAY_NAME = "ユーザー";
 
 // Apple「メールを非公開」のリレーアドレスのドメイン。
-// ローカル部がランダム文字列（例: ghwjh7mpmd）で表示名として意味がないため、
+// ローカル部がランダム文字列（例: x7k2m9qpzt）で表示名として意味がないため、
 // フォールバックには使わない。
 const APPLE_PRIVATE_RELAY_DOMAIN = "privaterelay.appleid.com";
 

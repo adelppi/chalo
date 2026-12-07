@@ -2,6 +2,10 @@
 
 - 関連: adr/0006, adr/0014, CLAUDE.md, Issue #98
 
+> **この ADR の 6.「CHANGELOG は持たない」は `adr/0029` で置き換えられた。** 版ごとに何を配信したか
+> (App Store に貼る新機能の文・PR・法的文書・fingerprint)を `docs/release/history.md` に持つ。
+> 1.〜5. はそのまま有効。
+
 ## コンテキスト
 
 ストアに出すバージョン(`version` = iOS の `CFBundleShortVersionString`)は、これまで
